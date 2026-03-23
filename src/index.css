@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+:root {
+  --xuan: #f4ede0;        /* 宣纸色 */
+  --xuan-dark: #ede4d4;   /* 深宣纸 */
+  --mo: #1e160a;          /* 水墨黑 */
+  --mo-light: #3d2f1c;    /* 淡墨 */
+  --zhu: #8b1a1a;         /* 朱砂红 */
+  --zhu-light: #c0392b;
+  --jin: #7a6039;         /* 金色 */
+  --hui: #8a7a6a;         /* 灰墨 */
+  --border: #c8b89a;      /* 边框色 */
+}
+
+@theme inline {
+  --color-background: var(--xuan);
+  --color-foreground: var(--mo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--xuan);
+  color: var(--mo);
+  font-family: var(--font-noto-serif-sc), 'Source Han Serif SC', 'SimSun', '宋体', Georgia, serif;
+  line-height: 1.8;
+  min-height: 100vh;
+}
+
+/* Classical horizontal rule */
+.rule-classic {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* Vertical text container for 四柱 */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Pillar column */
+.pillar-col {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Classical panel */
+.panel-classic {
+  background: #faf5ec;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  position: relative;
+}
+
+.panel-classic::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--border);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* Five element colors */
+.wx-金 { color: #7a6039; }
+.wx-木 { color: #2d5a1b; }
+.wx-水 { color: #1a3a5c; }
+.wx-火 { color: #8b1a1a; }
+.wx-土 { color: #6b4c2a; }
+.bg-wx-金 { background: #f5f0e0; }
+.bg-wx-木 { background: #e8f5e0; }
+.bg-wx-水 { background: #e0eaf5; }
+.bg-wx-火 { background: #f5e0e0; }
+.bg-wx-土 { background: #f0ebe0; }
+
+/* 十神 tag */
+.shishen-tag {
+  font-size: 0.75rem;
+  padding: 0 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  opacity: 0.8;
+}
+
+/* Classical button */
+.btn-classic {
+  background: var(--mo);
+  color: var(--xuan);
+  border: 1px solid var(--mo);
+  padding: 0.6rem 2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  letter-spacing: 0.2em;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-classic:hover {
+  background: var(--mo-light);
+}
+
+/* Classical input */
+.input-classic {
+  background: var(--xuan);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--mo);
+  padding: 0.4rem 0.6rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--mo);
+  outline: none;
+  width: 100%;
+}
+
+.input-classic:focus {
+  border-bottom-color: var(--zhu);
+}
+
+/* Select */
+select.input-classic {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%231e160a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  padding-right: 2rem;
+}
